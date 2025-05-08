@@ -1,0 +1,34 @@
+.container {
+    width: 35vw;
+    display: block;
+    margin-inline:auto;
+}
+
+.container mat-form-field {
+    width: 100%;
+}
+
+.buttons-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-block: 15px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 35%;
+    color: #fff !important;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#btn-salvar {
+    background-color: #00d;
+    
+}
+
+#btn-cancelar {
+    background-color: #c00;
+
+}
