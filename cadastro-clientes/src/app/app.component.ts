@@ -3,19 +3,50 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonModule} from '@angular/material/button';
+import { UsuariosService } from './services/usuarios/usuarios.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    CommonModule,
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
     MatButtonModule
+
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  
+  nome: string = '';
+  email: string = '';
+  idade: number = 15;
+  sexo: string = '';
+  senha: string = '';
+  confSenha: string = '';
+
+
+  constructor(
+    private readonly userService: UsuariosService
+  ) {}
+
+  cadastrar() {
+    this.userService.inserir({
+      nome: this.nome, 
+      email: this.email,
+      idade: this.sexo,
+      senha: this.senha
+    })
+
+    this.listar();
+  }
+
+  listar() {
+    console.log(this.userService.listar())
+  }
 }
