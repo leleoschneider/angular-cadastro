@@ -39,11 +39,16 @@ export class AppComponent {
     this.userService.inserir({
       nome: this.nome, 
       email: this.email,
-      idade: this.sexo,
+      idade: this.idade,
       senha: this.senha
     })
 
     this.listar();
+
+    if (this.senha !== this.confSenha) {
+      alert("Senhas não são iguais!")
+      console.error("Senhas não são iguais!")
+    }
   }
 
   listar() {

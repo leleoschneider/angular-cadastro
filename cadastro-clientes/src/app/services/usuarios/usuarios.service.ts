@@ -1,10 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { FirebaseService } from '../firebase/firebase.service';
+import {getFirestore, collection, getDocs} from 'firebase/firestore'
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuariosService {
   private readonly USUARIOS_TABLE: any [] = [];
+  private readonly _APP = inject(FirebaseService);
+  private readonly _DB = getFirestore(this._APP.getConnection());
 
   constructor() { }
 
@@ -12,7 +16,15 @@ export class UsuariosService {
     this.USUARIOS_TABLE.push(usuario);
   }
 
-  listar(){
-    return this.USUARIOS_TABLE;
+  async listar (){
+    const userCollection = collection(this._DB, 'usuarios');
+    const userSnap = await getDocs(userCollection);
+    const userData: any [] = [];
+
+    userSnap.forEach(
+      (user: any) => user.Data.push ({id:user.id, ...user.data()})
+    );
+
+    return userData;
   }
 }
