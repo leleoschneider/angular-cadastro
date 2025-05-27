@@ -1,54 +1,104 @@
-<div class="container">
-  <div>
-    <mat-form-field>
-      <mat-label>Digite seu nome:</mat-label>
-      <input matInput type="text" [(ngModel)]="nome">
-    </mat-form-field>
-  </div>
-  <div>
-      <mat-form-field>
-        <mat-label>E-mail:</mat-label>
-        <input matInput type="email" [(ngModel)] = "email">
-      </mat-form-field>
-  </div>
-  <div>
-    <mat-form-field>
-      <mat-label>Idade:</mat-label>
-      <input matInput type="number" step="1" [(ngModel)] = "idade">
-    </mat-form-field>
-  </div>
-  <div>
-    <mat-form-field type="text" [(ngModel)] = "sexo">
-      <mat-label>Sexo</mat-label>
-      <mat-select>
-        <mat-option value ="m">Masculino</mat-option>
-        <mat-option value ="f">Feminino</mat-option>
-        <mat-option value ="n">Não quero informar</mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
-  <div>
-    <mat-form-field>
-      <mat-label>Senha:</mat-label>
-      <input matInput type="password" [(ngModel)] = "senha">
-    </mat-form-field>
-  </div>
-  <div>
-    <mat-form-field>
-      <mat-label>Confirme a senha:</mat-label>
-      <input matInput type="password" [(ngModel)] = "confSenha">
-    </mat-form-field>
-  </div>
-  <div class="buttons-container">
-    <button mat-flat-button
-     id="btn-salvar"
-     (click)="cadastrar()"
-     >
-      Salvar
-    </button>    
-    <button mat-flat-button id="btn-cancelar">
-      Cancelar
-    </button>
-  </div>
-
-</div>
+<nav>
+  <mat-toolbar>
+    <span>My App</span>
+  </mat-toolbar>
+</nav>
+<mat-drawer-container class="drawer-container">
+  <mat-drawer mode="side" #sideNav opened>
+    Drawer Content
+  </mat-drawer>
+  <mat-drawer-content>
+    <header>
+      <mat-toolbar>
+        <button mat-icon-button (click)="mudarSideNav()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span>My App</span>
+        <div>
+          <button mat-button [matMenuTriggerFor] = "menuPais">
+            Pais
+          </button>
+          <mat-menu #menuPais="matMenu">
+            <button mat-menu-item>Cadastrar</button>
+            <button mat-menu-item>Listar</button>
+            <button mat-menu-item>Pesquisar</button>
+          </mat-menu>
+          <button mat-button [matMenuTriggerFor] = "menuFilhos">
+            Filhos
+          </button>
+          <mat-menu #menuFilhos="matMenu">
+            <button mat-menu-item>Cadastrar</button>
+            <button mat-menu-item>Listar</button>
+            <button mat-menu-item>Pesquisar</button>
+          </mat-menu>
+          <button mat-button [matMenuTriggerFor] = "menuCursos">
+            Cursos
+          </button>
+          <mat-menu #menuCursos="matMenu">
+            <button mat-menu-item>Cadastrar</button>
+            <button mat-menu-item>Listar</button>
+            <button mat-menu-item>Pesquisar</button>
+          </mat-menu>
+        </div>
+      </mat-toolbar>
+    </header>
+    <main>
+      <div class="container">
+        <div>
+          <mat-form-field>
+            <mat-label> Digite seu nome </mat-label>
+              <input matInput type="text" [(ngModel)] = "nome">          
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field>
+            <mat-label>E-mail</mat-label>
+            <input matInput type="email" [(ngModel)] = "email">
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field>
+            <mat-label>Idade</mat-label>
+            <input matInput type="number" step="1" [(ngModel)] = "idade">
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field>
+            <mat-label>Sexo</mat-label>
+            <mat-select [(ngModel)] = "sexo">
+              <mat-option value="m">
+                Masculino
+              </mat-option>
+              <mat-option value="f">
+                Feminino
+              </mat-option>
+              <mat-option>
+                Não informar
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field>
+            <mat-label>Senha</mat-label>
+            <input matInput type="password" [(ngModel)] = "senha">
+          </mat-form-field>
+          <div>
+            <mat-form-field>
+              <mat-label>Confirmar Senha</mat-label>
+              <input matInput type="password" [(ngModel)] = "confSenha">
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="buttons-container">
+          <button mat-flat-button id="btnSalvar" (click)="cadastrar()">
+            Salvar
+          </button>
+          <button mat-flat-button id="btnCancelar">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </main>
+  </mat-drawer-content>
+</mat-drawer-container>

@@ -1,34 +1,20 @@
-.container {
-    width: 35vw;
-    display: block;
-    margin-inline:auto;
+.drawer-container {
+    width: 100vw;
+    height: 93vh;
 }
 
-.container mat-form-field {
-    width: 100%;
+mat-drawer {
+    background-color: lightgray;
+    color: #000;
+    height: 100%;
 }
 
-.buttons-container {
-    width: 100%;
+mat-drawer-content {
+    background-color: #fff;
+}
+
+mat-toolbar {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
-    padding-block: 15px;
-    box-sizing: border-box;
-}
-
-button {
-    width: 35%;
-    color: #fff !important;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-}
-
-#btn-salvar {
-    background-color: #00d;
-    
-}
-
-#btn-cancelar {
-    background-color: #c00;
-
 }
