@@ -22,7 +22,7 @@ export class UsuariosService {
     const userData: any [] = [];
 
     userSnap.forEach(
-      (user: any) => user.Data.push ({id:user.id, ...user.data()})
+      (user: any) => userData.push ({id: user.id, ...user.data()})
     );
 
     return userData;
