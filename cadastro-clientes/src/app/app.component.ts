@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatInputModule} from '@angular/material/input';
-import {MatSelectModule} from '@angular/material/select';
-import {MatButtonModule} from '@angular/material/button';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatFormFieldModule} from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule} from '@angular/material/button';
 import { UsuariosService } from './services/usuarios/usuarios.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-root',
@@ -16,13 +20,18 @@ import { FormsModule } from '@angular/forms';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatButtonModule
-
+    MatButtonModule,
+    MatMenuModule,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatIconModule,
+    MatSelectModule
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  @ViewChild('sideNav') side!: MatSidenav;
   nome: string = '';
   email: string = '';
   idade: number = 15;
@@ -35,13 +44,21 @@ export class AppComponent {
     private readonly userService: UsuariosService
   ) {}
 
+  ngOnInit(): void {
+    this.listar();
+  }
+
+  mudarSideNav() {
+    this.side.toggle();
+  }
+
   cadastrar() {
     this.userService.inserir({
       nome: this.nome, 
       email: this.email,
       idade: this.idade,
       senha: this.senha
-    })
+    });
 
     this.listar();
 
@@ -51,7 +68,7 @@ export class AppComponent {
     }
   }
 
-  listar() {
-    console.log(this.userService.listar())
+  async listar() {
+    console.log(this.userService.listar());
   }
 }
