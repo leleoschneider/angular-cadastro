@@ -10,6 +10,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterOutlet, RouterLink} from '@angular/router'
 
 @Component({
   selector: 'app-root',
@@ -25,50 +26,24 @@ import { MatIconModule } from '@angular/material/icon';
     MatSidenavModule,
     MatToolbarModule,
     MatIconModule,
-    MatSelectModule
+    MatSelectModule,
+    RouterOutlet,
+    RouterLink
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit{
+export class AppComponent{
   @ViewChild('sideNav') side!: MatSidenav;
-  nome: string = '';
-  email: string = '';
-  idade: number = 15;
-  sexo: string = '';
-  senha: string = '';
-  confSenha: string = '';
 
 
-  constructor(
-    private readonly userService: UsuariosService
-  ) {}
 
-  ngOnInit(): void {
-    this.listar();
-  }
+
+
 
   mudarSideNav() {
     this.side.toggle();
   }
 
-  cadastrar() {
-    this.userService.inserir({
-      nome: this.nome, 
-      email: this.email,
-      idade: this.idade,
-      senha: this.senha
-    });
 
-    this.listar();
-
-    if (this.senha !== this.confSenha) {
-      alert("Senhas não são iguais!")
-      console.error("Senhas não são iguais!")
-    }
-  }
-
-  async listar() {
-    console.log(this.userService.listar());
-  }
 }
