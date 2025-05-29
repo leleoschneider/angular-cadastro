@@ -33,7 +33,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class CadastroUsuarioComponent {
   nome: string = '';
   email: string = '';
-  idade: number = 15;
+  idade: number = 18;
   sexo: string = '';
   senha: string = '';
   confSenha: string = '';
