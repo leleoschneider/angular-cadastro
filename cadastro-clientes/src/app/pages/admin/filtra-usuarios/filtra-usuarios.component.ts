@@ -12,7 +12,7 @@ export class FiltraUsuariosComponent implements OnInit{
   private readonly userService = inject(UsuariosService);
 
   ngOnInit(): void {
-    this.buscarUsuarios;
+    this.buscarUsuarios()
   }
 
   async buscarUsuarios() {
