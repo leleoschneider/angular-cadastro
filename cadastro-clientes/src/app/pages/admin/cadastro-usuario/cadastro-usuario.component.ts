@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
-import { MatFormFieldModule} from '@angular/material/form-field';
+import { Component, inject } from '@angular/core';
+
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { MatButtonModule} from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
+
 import { UsuariosService } from '../../../services/usuarios/usuarios.service';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -13,6 +16,7 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     FormsModule,
+
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -29,29 +33,20 @@ export class CadastroUsuarioComponent {
   senha: string = '';
   confSenha: string = '';
 
+  private readonly userService = inject(UsuariosService);
 
-  constructor(
-    private readonly userService: UsuariosService
-  ) {}
+  constructor() {}
 
-  cadastrar() {
-    this.userService.inserir({
-      nome: this.nome, 
+  async cadastrar() {
+    const usuario = {
+      nome: this.nome,
       email: this.email,
       idade: this.idade,
+      sexo: this.sexo,
       senha: this.senha
-    });
+    };
 
-    this.listar();
-
-    if (this.senha !== this.confSenha) {
-      alert("Senhas não são iguais!")
-      console.error("Senhas não são iguais!")
-    }
+    const resp = await this.userService.inserir(usuario);
+    console.log(resp);
   }
-
-  async listar() {
-    console.log(this.userService.listar());
-  }
-
 }
