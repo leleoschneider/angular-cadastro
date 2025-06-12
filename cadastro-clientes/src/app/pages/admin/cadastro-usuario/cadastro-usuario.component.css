@@ -17,3 +17,21 @@
     justify-content: space-around;
 }
 
+button {
+    width: 40%;
+}
+
+.salvar {
+    background-color: rgb(32, 32, 209);
+    color: #fff;
+}
+
+.atualizar {
+    background-color: rgb(90, 235, 150);
+    color: #2f2f2f;
+}
+
+#btn-cancelar {
+    background-color: rgb(238, 17, 17);
+    color: #fff;
+}

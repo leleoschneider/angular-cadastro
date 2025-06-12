@@ -9,6 +9,7 @@ export class UsuariosService {
   private readonly _APP = inject(FirebaseService);
   private readonly _DB = getFirestore(this._APP.getConnection());
   private readonly _COLLECTION = collection(this._DB, 'usuarios');
+  private _userTEMP = undefined;
 
   constructor() { }
 
@@ -29,9 +30,20 @@ export class UsuariosService {
     const userData: any[] = [];
 
     userSnap.forEach(
-      (user: any) => userData.push({ id: user.id, ...user.data() })
+      (user: any) => userData.push({id: user.id, ...user.data()})
     );
-
+    
     return userData;
+  }
+
+  salvarUsuarioTemporario(usuario: any) {
+    this._userTEMP = usuario;
+  }
+
+  getUsuarioTemporario() {
+    const usuario = this._userTEMP;
+    this._userTEMP = undefined;
+
+    return usuario;
   }
 }

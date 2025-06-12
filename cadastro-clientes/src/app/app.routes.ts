@@ -24,4 +24,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin/filtra-usuarios/filtra-usuarios.component').then(page => page.FiltraUsuariosComponent),
     title: 'Admin > Filtro de Usuários'
 },
+
+{
+    path:'admin/edit-user',
+    loadComponent: () => import('./pages/admin/cadastro-usuario/cadastro-usuario.component').then(page => page.CadastroUsuarioComponent),
+    title:'Admin > Edição de Usuários'
+},
+
 ];

@@ -3,9 +3,10 @@
     <span>My App</span>
   </mat-toolbar>
 </nav>
+
 <mat-drawer-container class="drawer-container">
   <mat-drawer mode="side" #sideNav opened>
-    Drawer Content
+    Drawer content
   </mat-drawer>
   <mat-drawer-content>
     <header>
@@ -13,17 +14,20 @@
         <button mat-icon-button (click)="mudarSideNav()">
           <mat-icon>menu</mat-icon>
         </button>
-        <span>My App</span>
+        <span routerLink="/admin/dashboard">My App</span>
         <div>
-          <button mat-button [matMenuTriggerFor] = "menuUsuarios">
+          <button mat-button [matMenuTriggerFor]="menuUsuarios">
             Usuários
           </button>
           <mat-menu #menuUsuarios="matMenu">
-            <button mat-menu-item routerLink = "/admin/cadastro-usuario">Cadastrar</button>
-            <button mat-menu-item routerLink = "/admin/filtra-usuarios">Pesquisar</button>
+            <button mat-menu-item routerLink="/admin/cadastro-usuario">
+              Cadastrar
+            </button>
+            <button mat-menu-item routerLink="/admin/filtra-usuarios">
+              Pesquisar
+            </button>
           </mat-menu>
-
-          <button mat-button [matMenuTriggerFor] = "menuPais">
+          <button mat-button [matMenuTriggerFor]="menuPais">
             Pais
           </button>
           <mat-menu #menuPais="matMenu">
@@ -31,7 +35,7 @@
             <button mat-menu-item>Listar</button>
             <button mat-menu-item>Pesquisar</button>
           </mat-menu>
-          <button mat-button [matMenuTriggerFor] = "menuFilhos">
+          <button mat-button [matMenuTriggerFor]="menuFilhos">
             Filhos
           </button>
           <mat-menu #menuFilhos="matMenu">
@@ -39,7 +43,7 @@
             <button mat-menu-item>Listar</button>
             <button mat-menu-item>Pesquisar</button>
           </mat-menu>
-          <button mat-button [matMenuTriggerFor] = "menuCursos">
+          <button mat-button [matMenuTriggerFor]="menuCursos">
             Cursos
           </button>
           <mat-menu #menuCursos="matMenu">
@@ -51,7 +55,7 @@
       </mat-toolbar>
     </header>
     <main>
-      <router-outlet/>
+      <router-outlet />
     </main>
   </mat-drawer-content>
 </mat-drawer-container>
