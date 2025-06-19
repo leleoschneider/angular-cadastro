@@ -1,0 +1,17 @@
+.users-table {
+    width: 55vw;
+}
+
+.users-table th {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.users-table td {
+    width: fit-content;
+    text-wrap: nowrap;
+}
+
+.users-table button {
+    margin-inline: 8px;
+}
