@@ -50,7 +50,7 @@
       mat-flat-button
       id="btn-salvar"
       [class]="classeBotao"
-      (click)="cadastrar()"
+      (click)="salvar()"
     >
       {{ textoBotao }}
     </button>
@@ -59,7 +59,7 @@
       id="btn-cancelar"
       (click)="limpar()"
     >
-      Cancelar
+      {{ textoBotaoLimpar }}
     </button>
   </div>
 </div>

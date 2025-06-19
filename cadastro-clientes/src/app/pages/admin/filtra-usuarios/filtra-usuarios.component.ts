@@ -7,6 +7,9 @@ import { UsuariosService } from '../../../services/usuarios/usuarios.service';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog'; 
+import { ConfirmacaoExclusaoComponent } from '../../../componentes/dialogs/confirmacao-exclusao/confirmacao-exclusao.component';
+
 
 @Component({
   selector: 'app-filtra-usuarios',
@@ -16,6 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatTableModule,
     MatButtonModule,
     MatIconModule,
+    MatDialogModule, 
   ],
   templateUrl: './filtra-usuarios.component.html',
   styleUrl: './filtra-usuarios.component.css'
@@ -23,12 +27,16 @@ import { MatIconModule } from '@angular/material/icon';
 export class FiltraUsuariosComponent implements OnInit {
   private readonly userService = inject(UsuariosService);
   private readonly router = inject(Router);
+  private readonly dialog = inject(MatDialog); 
+
   usuarios: any[] = [];
   displayedColumns: string[] = [];
   dataSource: any[] = [];
 
   ngOnInit(): void {
     this.buscarUsuarios();
+
+    
   }
 
   async buscarUsuarios() {
@@ -37,12 +45,19 @@ export class FiltraUsuariosComponent implements OnInit {
     this.displayedColumns = ['nome', 'email', 'sexo', 'idade', 'operacoes'];
   }
 
-  async excluirUsuario(usuario: any) {
-    const resp = await this.userService.excluir(usuario);
+  excluirUsuario(usuario: any) {
+    const dialogRef = this.dialog.open(ConfirmacaoExclusaoComponent, {
+    width: '400px',
+    position: { top: '100vh' }, 
+    data: { nome: usuario.nome }
+    });
 
-    this.buscarUsuarios();
-
-    console.log(resp);
+    dialogRef.afterClosed().subscribe(async (resultado: boolean) => {
+      if (resultado) {
+        await this.userService.excluir(usuario);
+        this.buscarUsuarios(); 
+      }
+    });
   }
 
   sexoUsuario(usuario: any) {
