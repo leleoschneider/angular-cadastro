@@ -48,7 +48,7 @@ export class FiltraUsuariosComponent implements OnInit {
   excluirUsuario(usuario: any) {
     const dialogRef = this.dialog.open(ConfirmacaoExclusaoComponent, {
     width: '400px',
-    position: { top: '100vh' }, 
+    position: { top: '35vh' }, 
     data: { nome: usuario.nome }
     });
 
