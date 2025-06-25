@@ -55,7 +55,7 @@ export class FiltraUsuariosComponent implements OnInit {
     dialogRef.afterClosed().subscribe(async (resultado: boolean) => {
       if (resultado) {
         await this.userService.excluir(usuario);
-        this.buscarUsuarios(); 
+        this.buscarUsuarios();
       }
     });
   }

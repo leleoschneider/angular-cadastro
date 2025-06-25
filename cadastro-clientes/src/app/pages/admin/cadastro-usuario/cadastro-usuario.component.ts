@@ -75,11 +75,12 @@ export class CadastroUsuarioComponent implements OnInit {
         await this.userService.inserir(dadosForm);
         this.abrirSnackBar('Usuário cadastrado com sucesso!');
         this.limpar();
+        this.router.navigateByUrl('/admin/filtra-usuarios');
       } else {
         const usuarioAtualizado = { id: this.usuario.id, ...dadosForm };
         await this.userService.atualizar(usuarioAtualizado);
         this.abrirSnackBar('Usuário atualizado com sucesso!');
-        this.router.navigateByUrl('/admin/search-users');
+        this.router.navigateByUrl('/admin/filtra-usuarios');
       }
     } catch (error) {
       console.error("Erro ao salvar o usuário:", error);
