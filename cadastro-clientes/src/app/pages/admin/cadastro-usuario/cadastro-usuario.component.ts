@@ -8,8 +8,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import {  MatDialog } from '@angular/material/dialog';
 
 import { UsuariosService } from '../../../services/usuarios/usuarios.service';
+import { AtualizacaoComponent } from '../../../componentes/dialogs/confirma-cadastro/confirma-cadastro.component';
 
 
 @Component({
@@ -45,6 +47,7 @@ export class CadastroUsuarioComponent implements OnInit {
   private readonly userService = inject(UsuariosService);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog); 
 
   constructor() {
     this.usuario = this.userService.getUsuarioTemporario();
@@ -73,26 +76,35 @@ export class CadastroUsuarioComponent implements OnInit {
     try {
       if (this.isCadastro) {
         await this.userService.inserir(dadosForm);
-        this.abrirSnackBar('Usuário cadastrado com sucesso!');
+        this.cadastrarUsuario('Usuário cadastrado com sucesso!');
         this.limpar();
+<<<<<<< Updated upstream
         this.router.navigateByUrl('/admin/filtra-usuarios');
       } else {
         const usuarioAtualizado = { id: this.usuario.id, ...dadosForm };
         await this.userService.atualizar(usuarioAtualizado);
         this.abrirSnackBar('Usuário atualizado com sucesso!');
+=======
+        this.router.navigateByUrl('/admin/filtra-usuarios');  
+        
+      } else {
+        const usuarioAtualizado = { id: this.usuario.id, ...dadosForm };
+        await this.userService.atualizar(usuarioAtualizado);
+        this.cadastrarUsuario('Usuário atualizado com sucesso!');
+>>>>>>> Stashed changes
         this.router.navigateByUrl('/admin/filtra-usuarios');
       }
     } catch (error) {
       console.error("Erro ao salvar o usuário:", error);
-      this.abrirSnackBar('Ocorreu um erro. Tente novamente.');
+      this.cadastrarUsuario('Ocorreu um erro. Tente novamente.');
     }
   }
 
-  abrirSnackBar(mensagem: string) {
-    this.snackBar.open(mensagem, 'Fechar', {
-      duration: 3000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
+  cadastrarUsuario(usuario: any) {
+    const dialogRef = this.dialog.open(AtualizacaoComponent, {
+    width: '400px',
+    position: { top: '0vh' }, 
+    data: { nome: usuario.nome }
     });
   }
 

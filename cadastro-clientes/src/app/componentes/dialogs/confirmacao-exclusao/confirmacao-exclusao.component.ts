@@ -15,6 +15,7 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
   templateUrl: './confirmacao-exclusao.component.html',
   styleUrl: './confirmacao-exclusao.component.css'
 })
+
 export class ConfirmacaoExclusaoComponent {
   constructor(
     public dialogRef: MatDialogRef<ConfirmacaoExclusaoComponent>,
@@ -24,4 +25,5 @@ export class ConfirmacaoExclusaoComponent {
   fecharDialogo(resultado: boolean): void {
     this.dialogRef.close(resultado);
   }
+  
 }
