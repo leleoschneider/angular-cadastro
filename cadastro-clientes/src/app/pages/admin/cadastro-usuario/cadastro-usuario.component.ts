@@ -78,20 +78,12 @@ export class CadastroUsuarioComponent implements OnInit {
         await this.userService.inserir(dadosForm);
         this.cadastrarUsuario('Usuário cadastrado com sucesso!');
         this.limpar();
-<<<<<<< Updated upstream
-        this.router.navigateByUrl('/admin/filtra-usuarios');
-      } else {
-        const usuarioAtualizado = { id: this.usuario.id, ...dadosForm };
-        await this.userService.atualizar(usuarioAtualizado);
-        this.abrirSnackBar('Usuário atualizado com sucesso!');
-=======
         this.router.navigateByUrl('/admin/filtra-usuarios');  
         
       } else {
         const usuarioAtualizado = { id: this.usuario.id, ...dadosForm };
         await this.userService.atualizar(usuarioAtualizado);
         this.cadastrarUsuario('Usuário atualizado com sucesso!');
->>>>>>> Stashed changes
         this.router.navigateByUrl('/admin/filtra-usuarios');
       }
     } catch (error) {
